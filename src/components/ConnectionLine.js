@@ -1,7 +1,7 @@
 import React from 'react';
 
-const ConnectionLine = ({ from, to, relationship }) => {
-  console.log('ConnectionLine rendering with:', { from, to, relationship: relationship.type });
+const ConnectionLine = ({ from, to, relationship, isMindMap = false }) => {
+  console.log('ConnectionLine rendering with:', { from, to, relationship: relationship.type, isMindMap });
   
   // Don't render if points are invalid
   if (!from || !to || (from.x === 0 && from.y === 0) || (to.x === 0 && to.y === 0)) {
@@ -9,55 +9,71 @@ const ConnectionLine = ({ from, to, relationship }) => {
     return null;
   }
   
-  // Calculate the enhanced bendable curve path for the connection
+  // Calculate the path - mind map uses simpler straight lines with slight curves
   const calculatePath = () => {
     const dx = to.x - from.x;
     const dy = to.y - from.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
     
-    // Enhanced bendable curve with adaptive control points
-    let controlOffset = Math.min(Math.max(Math.abs(dx) * 0.4, 80), 200);
-    
-    // Adjust curve based on vertical separation to avoid overlaps
-    const verticalSeparation = Math.abs(dy);
-    if (verticalSeparation > 100) {
-      controlOffset = Math.max(controlOffset, verticalSeparation * 0.3);
-    }
-    
-    // Create more natural curves based on direction
-    let cp1x, cp1y, cp2x, cp2y;
-    
-    if (Math.abs(dx) > Math.abs(dy)) {
-      // Horizontal-dominant connections
-      cp1x = from.x + controlOffset;
-      cp1y = from.y + (dy * 0.1);
-      cp2x = to.x - controlOffset;
-      cp2y = to.y - (dy * 0.1);
+    if (isMindMap) {
+      // Mind map connections: mostly horizontal with gentle curve
+      const midX = from.x + (dx * 0.7); // 70% of the way horizontally
+      
+      // Simple curved path for mind maps - like NotebookLM
+      return `M ${from.x} ${from.y} Q ${midX} ${from.y}, ${midX} ${from.y + dy / 2} T ${to.x} ${to.y}`;
     } else {
-      // Vertical-dominant connections
-      const midX = (from.x + to.x) / 2;
-      cp1x = midX + (dx > 0 ? controlOffset * 0.5 : -controlOffset * 0.5);
-      cp1y = from.y + (dy * 0.3);
-      cp2x = midX + (dx > 0 ? controlOffset * 0.5 : -controlOffset * 0.5);
-      cp2y = to.y - (dy * 0.3);
+      // Enhanced bendable curve for regular mode
+      let controlOffset = Math.min(Math.max(Math.abs(dx) * 0.4, 80), 200);
+      
+      const verticalSeparation = Math.abs(dy);
+      if (verticalSeparation > 100) {
+        controlOffset = Math.max(controlOffset, verticalSeparation * 0.3);
+      }
+      
+      let cp1x, cp1y, cp2x, cp2y;
+      
+      if (Math.abs(dx) > Math.abs(dy)) {
+        cp1x = from.x + controlOffset;
+        cp1y = from.y + (dy * 0.1);
+        cp2x = to.x - controlOffset;
+        cp2y = to.y - (dy * 0.1);
+      } else {
+        const midX = (from.x + to.x) / 2;
+        cp1x = midX + (dx > 0 ? controlOffset * 0.5 : -controlOffset * 0.5);
+        cp1y = from.y + (dy * 0.3);
+        cp2x = midX + (dx > 0 ? controlOffset * 0.5 : -controlOffset * 0.5);
+        cp2y = to.y - (dy * 0.3);
+      }
+      
+      return `M ${from.x} ${from.y} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${to.x} ${to.y}`;
     }
-    
-    return `M ${from.x} ${from.y} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${to.x} ${to.y}`;
   };
 
-  // Get relationship color based on type
+  // Get relationship color - NotebookLM style
   const getRelationshipColor = () => {
-    switch (relationship.type) {
-      case 'one-to-one':
-        return '#e74c3c';
-      case 'one-to-many':
-        return '#3498db';
-      case 'many-to-many':
-        return '#9b59b6';
-      case 'function-call':
-        return '#f39c12';
-      default:
-        return '#34495e';
+    if (isMindMap) {
+      // Google colors for mind map
+      switch (relationship.type) {
+        case 'mind-map-connection':
+          return '#5f6368'; // Google gray
+        case 'function-call':
+          return '#1a73e8'; // Google blue
+        default:
+          return '#5f6368';
+      }
+    } else {
+      // Original colors for regular mode
+      switch (relationship.type) {
+        case 'one-to-one':
+          return '#e74c3c';
+        case 'one-to-many':
+          return '#3498db';
+        case 'many-to-many':
+          return '#9b59b6';
+        case 'function-call':
+          return '#f39c12';
+        default:
+          return '#34495e';
+      }
     }
   };
 

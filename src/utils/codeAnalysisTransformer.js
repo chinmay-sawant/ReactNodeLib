@@ -7,156 +7,194 @@ export const transformCodeAnalysisToSchema = (analysisData) => {
     throw new Error('Analysis data must be an array');
   }
 
-  // Group functions by package for better organization
-  const packageGroups = new Map();
+  // Create mind map structure - hierarchical organization
   const allFunctions = new Map();
+  const callGraph = new Map(); // caller -> [callees]
+  const reverseCallGraph = new Map(); // callee -> [callers]
   const referencedCallers = new Set();
 
-  // First pass: collect all function definitions
+  // First pass: collect all functions and build call graph
   analysisData.forEach(item => {
     const def = item.definition;
-    const packageName = def.package;
-    
-    if (!packageGroups.has(packageName)) {
-      packageGroups.set(packageName, []);
-    }
-    
-    packageGroups.get(packageName).push({
-      ...def,
-      callSites: item.callSites || []
-    });
     
     allFunctions.set(def.id, {
       ...def,
       callSites: item.callSites || []
     });
 
-    // Collect all caller IDs that are referenced but might not have definitions
+    // Build call graph relationships
     item.callSites?.forEach(callSite => {
       if (callSite.callerId) {
         referencedCallers.add(callSite.callerId);
+        
+        // caller -> callee
+        if (!callGraph.has(callSite.callerId)) {
+          callGraph.set(callSite.callerId, []);
+        }
+        callGraph.get(callSite.callerId).push(def.id);
+        
+        // callee -> caller (reverse)
+        if (!reverseCallGraph.has(def.id)) {
+          reverseCallGraph.set(def.id, []);
+        }
+        reverseCallGraph.get(def.id).push(callSite.callerId);
       }
     });
   });
 
-  // Create placeholder functions for callers that don't have definitions
+  // Create placeholder functions for missing callers
   referencedCallers.forEach(callerId => {
     if (!allFunctions.has(callerId)) {
-      // Parse the caller ID to extract package and function name
       const parts = callerId.split('.');
       const functionName = parts[parts.length - 1];
       const packageName = parts.slice(0, -1).join('/') || 'main';
       
-      // Create placeholder definition
-      const placeholderDef = {
+      allFunctions.set(callerId, {
         id: callerId,
         name: functionName,
         package: packageName,
         filePath: functionName === 'main' ? 'main.go' : `${packageName}.go`,
         line: 1,
-        isPlaceholder: true
-      };
-
-      if (!packageGroups.has(packageName)) {
-        packageGroups.set(packageName, []);
-      }
-      
-      packageGroups.get(packageName).push({
-        ...placeholderDef,
-        callSites: []
-      });
-      
-      allFunctions.set(callerId, {
-        ...placeholderDef,
+        isPlaceholder: true,
         callSites: []
       });
     }
   });
 
-  // Create tables (nodes) for each package with improved layout
+  // Find root nodes (functions with no callers - typically main)
+  const rootNodes = [];
+  allFunctions.forEach((func, funcId) => {
+    if (!reverseCallGraph.has(funcId) || reverseCallGraph.get(funcId).length === 0) {
+      rootNodes.push(funcId);
+    }
+  });
+
+  // Ensure main is prioritized as root if it exists
+  const mainNodeId = Array.from(allFunctions.keys()).find(id => 
+    allFunctions.get(id).name === 'main' || id.includes('.main')
+  );
+  if (mainNodeId && !rootNodes.includes(mainNodeId)) {
+    rootNodes.unshift(mainNodeId);
+  }
+
+  // Create mind map layout
   const tables = [];
   const relationships = [];
-  const nodeWidth = 350;
-  const nodeSpacing = 450;
-  const rowSpacing = 600;
+  const nodePositions = new Map();
+  const visitedNodes = new Set();
   
-  // Separate main/entry packages from others for better layout
-  const packageEntries = Array.from(packageGroups.entries());
-  const mainPackages = packageEntries.filter(([name]) => 
-    name.includes('main') || name === 'employeeapp'
-  );
-  const otherPackages = packageEntries.filter(([name]) => 
-    !name.includes('main') && name !== 'employeeapp'
-  );
-  
-  // Organize layout: main packages at top, others below
-  const organizedPackages = [...mainPackages, ...otherPackages];
-  let nodesPerRow = Math.min(Math.ceil(Math.sqrt(organizedPackages.length)), 4);
+  // Mind map configuration
+  const MIND_MAP_CONFIG = {
+    rootX: 100,
+    rootY: 300,
+    levelSpacing: 400,
+    nodeSpacing: 120,
+    nodeWidth: 300,
+    nodeHeight: 100
+  };
 
-  organizedPackages.forEach(([packageName, functions], index) => {
-    // Calculate position for this package node
-    const row = Math.floor(index / nodesPerRow);
-    const col = index % nodesPerRow;
+  // Calculate hierarchical positions using breadth-first traversal
+  const calculateMindMapPositions = (rootId) => {
+    const queue = [{ id: rootId, level: 0, siblingIndex: 0 }];
+    const levelCounts = new Map();
     
-    // Add extra spacing for main packages
-    const isMainPackage = mainPackages.some(([name]) => name === packageName);
-    const yOffset = isMainPackage ? 0 : mainPackages.length > 0 ? rowSpacing * Math.ceil(mainPackages.length / nodesPerRow) : 0;
-    
-    const position = {
-      x: col * nodeSpacing + 100,
-      y: row * rowSpacing + 100 + yOffset
-    };
-
-    // Create columns representing functions in this package
-    const columns = functions.map(func => ({
-      name: func.name,
-      type: func.isPlaceholder ? `${func.filePath}:${func.line} (inferred)` : `${func.filePath}:${func.line}`,
-      isPrimaryKey: false,
-      isNotNull: true,
-      id: func.id,
-      filePath: func.filePath,
-      line: func.line,
-      callSites: func.callSites,
-      isPlaceholder: func.isPlaceholder
-    }));
-
-    tables.push({
-      id: packageName,
-      name: packageName.split('/').pop() || packageName, // Use last part of package path
-      fullName: packageName,
-      position,
-      columns,
-      type: 'package',
-      isMainPackage: isMainPackage
-    });
-
-    // Create relationships for function calls - each function can be called by multiple callers
-    functions.forEach(func => {
-      func.callSites.forEach((callSite, callIndex) => {
-        const callerId = callSite.callerId;
-        if (callerId && allFunctions.has(callerId)) {
-          const callerFunc = allFunctions.get(callerId);
-          const callerPackage = callerFunc.package;
-          
-          // Create relationship from caller to callee (who calls whom)
-          // Always create relationships to show the full call graph
-          relationships.push({
-            id: `${callerId}_calls_${func.id}_${callIndex}`,
-            fromTable: callerPackage,
-            fromColumn: callerFunc.name,
-            toTable: packageName,
-            toColumn: func.name,
-            type: 'function-call',
-            metadata: {
-              callerFile: callerFunc.filePath,
-              callerLine: callerFunc.line,
-              callSiteFile: callSite.filePath,
-              callSiteLine: callSite.line,
-              direction: 'caller-to-callee'
-            }
-          });
+    while (queue.length > 0) {
+      const { id, level, siblingIndex } = queue.shift();
+      
+      if (visitedNodes.has(id)) continue;
+      visitedNodes.add(id);
+      
+      // Calculate position
+      const x = MIND_MAP_CONFIG.rootX + (level * MIND_MAP_CONFIG.levelSpacing);
+      
+      // Count nodes at this level for centering
+      if (!levelCounts.has(level)) {
+        levelCounts.set(level, 0);
+      }
+      const levelCount = levelCounts.get(level);
+      levelCounts.set(level, levelCount + 1);
+      
+      // Calculate Y position with vertical centering
+      const totalNodesAtLevel = (callGraph.get(id) || []).length || 1;
+      const y = MIND_MAP_CONFIG.rootY + (levelCount * MIND_MAP_CONFIG.nodeSpacing) - 
+                ((totalNodesAtLevel - 1) * MIND_MAP_CONFIG.nodeSpacing / 2);
+      
+      nodePositions.set(id, { x, y, level });
+      
+      // Add children to queue
+      const callees = callGraph.get(id) || [];
+      callees.forEach((calleeId, index) => {
+        if (!visitedNodes.has(calleeId)) {
+          queue.push({ id: calleeId, level: level + 1, siblingIndex: index });
         }
       });
+    }
+  };
+
+  // Process each root node
+  rootNodes.forEach((rootId, rootIndex) => {
+    // Adjust root position for multiple roots
+    MIND_MAP_CONFIG.rootY = 200 + (rootIndex * 400);
+    calculateMindMapPositions(rootId);
+  });
+
+  // Create table nodes
+  allFunctions.forEach((func, funcId) => {
+    const position = nodePositions.get(funcId) || { x: 100, y: 100, level: 0 };
+    const isRoot = rootNodes.includes(funcId);
+    const level = position.level || 0;
+
+    tables.push({
+      id: funcId,
+      name: func.name,
+      fullName: `${func.package}.${func.name}`,
+      package: func.package,
+      filePath: func.filePath,
+      line: func.line,
+      position,
+      type: 'mindmap-node',
+      level,
+      isRoot,
+      isPlaceholder: func.isPlaceholder,
+      hasChildren: (callGraph.get(funcId) || []).length > 0,
+      children: callGraph.get(funcId) || [],
+      isExpanded: false, // All nodes start collapsed except root
+      isVisible: isRoot || level === 1, // Show root and first level initially
+      columns: [{
+        name: func.name,
+        type: func.isPlaceholder ? `${func.filePath}:${func.line} (inferred)` : `${func.filePath}:${func.line}`,
+        isPrimaryKey: true,
+        isNotNull: true,
+        id: funcId,
+        filePath: func.filePath,
+        line: func.line,
+        isPlaceholder: func.isPlaceholder
+      }]
+    });
+
+  });
+
+  // Create mind map relationships (caller -> callee)
+  callGraph.forEach((callees, callerId) => {
+    callees.forEach((calleeId, index) => {
+      if (allFunctions.has(callerId) && allFunctions.has(calleeId)) {
+        const caller = allFunctions.get(callerId);
+        const callee = allFunctions.get(calleeId);
+        
+        relationships.push({
+          id: `${callerId}_to_${calleeId}_${index}`,
+          fromTable: callerId,
+          fromColumn: caller.name,
+          toTable: calleeId,
+          toColumn: callee.name,
+          type: 'mind-map-connection',
+          metadata: {
+            fromLevel: nodePositions.get(callerId)?.level || 0,
+            toLevel: nodePositions.get(calleeId)?.level || 0,
+            connectionType: 'parent-child'
+          }
+        });
+      }
     });
   });
 
@@ -164,10 +202,11 @@ export const transformCodeAnalysisToSchema = (analysisData) => {
     tables,
     relationships,
     metadata: {
-      type: 'code-analysis',
+      type: 'mind-map-analysis',
       totalFunctions: analysisData.length,
-      totalPackages: packageGroups.size,
-      totalRelationships: relationships.length
+      totalNodes: tables.length,
+      totalRelationships: relationships.length,
+      rootNodes: rootNodes.length
     }
   };
 };

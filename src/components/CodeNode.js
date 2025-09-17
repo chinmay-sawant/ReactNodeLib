@@ -6,9 +6,11 @@ const CodeNode = ({
   onDragStart, 
   onDrag, 
   onDragEnd, 
+  onToggle,
   getConnectionPoint,
   isSelected,
-  onSelect 
+  onSelect,
+  isMindMap = false
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
@@ -16,20 +18,29 @@ const CodeNode = ({
   const nodeRef = useRef(null);
 
   const handleMouseDown = (e) => {
-    if (e.target.closest('.connection-point') || e.target.closest('.expand-button')) return;
+    if (e.target.closest('.connection-point') || e.target.closest('.expand-button') || e.target.closest('.toggle-button')) return;
     
-    const rect = nodeRef.current.getBoundingClientRect();
-    const parent = nodeRef.current.offsetParent.getBoundingClientRect();
+    // In mind map mode, clicking toggles expansion instead of dragging
+    if (isMindMap && table.hasChildren) {
+      onToggle && onToggle(table.id);
+      return;
+    }
     
-    setDragOffset({
-      x: e.clientX - (rect.left - parent.left),
-      y: e.clientY - (rect.top - parent.top)
-    });
+    // Regular drag behavior for non-mind map nodes
+    if (!isMindMap) {
+      const rect = nodeRef.current.getBoundingClientRect();
+      const parent = nodeRef.current.offsetParent.getBoundingClientRect();
+      
+      setDragOffset({
+        x: e.clientX - (rect.left - parent.left),
+        y: e.clientY - (rect.top - parent.top)
+      });
+      
+      setIsDragging(true);
+      onDragStart && onDragStart(table.id, { x: e.clientX, y: e.clientY });
+    }
     
-    setIsDragging(true);
     onSelect && onSelect(table.id);
-    onDragStart && onDragStart(table.id, { x: e.clientX, y: e.clientY });
-    
     e.preventDefault();
   };
 
@@ -102,13 +113,14 @@ const CodeNode = ({
   return (
     <div
       ref={nodeRef}
-      className={`code-node ${table.type} ${isSelected ? 'selected' : ''} ${isDragging ? 'dragging' : ''}`}
+      className={`code-node ${table.type} ${isSelected ? 'selected' : ''} ${isDragging ? 'dragging' : ''} ${isMindMap ? 'mindmap-node' : ''} ${table.isRoot ? 'root-node' : ''}`}
       style={{
         position: 'absolute',
         left: table.position.x,
         top: table.position.y,
-        width: 350,
-        zIndex: isDragging ? 1000 : 1
+        width: isMindMap ? 280 : 350,
+        zIndex: isDragging ? 1000 : (table.level || 1),
+        cursor: isMindMap && table.hasChildren ? 'pointer' : 'default'
       }}
       onMouseDown={handleMouseDown}
     >
@@ -118,13 +130,34 @@ const CodeNode = ({
           <div className="node-title-section">
             <h3 className="node-name">
               {table.name}
-              {table.isMainPackage && <span className="main-badge">ENTRY</span>}
+              {table.isRoot && <span className="main-badge">MAIN</span>}
+              {table.isPlaceholder && <span className="placeholder-badge">inferred</span>}
             </h3>
-            {table.fullName !== table.name && (
+            {!isMindMap && table.fullName !== table.name && (
               <div className="node-full-path">{table.fullName}</div>
             )}
+            {isMindMap && (
+              <div className="node-path">{table.package}</div>
+            )}
+            {isMindMap && table.hasChildren && (
+              <div className="children-count">
+                {table.children.length} call{table.children.length !== 1 ? 's' : ''}
+              </div>
+            )}
           </div>
-          {hasHiddenColumns && (
+          {isMindMap && table.hasChildren && (
+            <button 
+              className="toggle-button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggle && onToggle(table.id);
+              }}
+              title={table.isExpanded ? `Collapse ${table.children.length} children` : `Expand ${table.children.length} children`}
+            >
+              {table.isExpanded ? '−' : '+'}
+            </button>
+          )}
+          {!isMindMap && hasHiddenColumns && (
             <button 
               className="expand-button"
               onClick={() => setIsExpanded(!isExpanded)}
@@ -134,26 +167,38 @@ const CodeNode = ({
             </button>
           )}
         </div>
-        <div className="function-count">
-          {table.columns.length} function{table.columns.length !== 1 ? 's' : ''}
-        </div>
+        {!isMindMap && (
+          <div className="function-count">
+            {table.columns.length} function{table.columns.length !== 1 ? 's' : ''}
+          </div>
+        )}
       </div>
       
-      <div className="code-node-body">
-        {visibleColumns.map((column, index) => (
-          <div key={column.id || column.name} className={`function-row ${column.isPlaceholder ? 'placeholder' : ''}`}>
-            <div className="function-info">
-              <span className="function-icon">{getFunctionIcon(column)}</span>
-              <div className="function-details">
-                <span className="function-name">
-                  {column.name}
-                  {column.isPlaceholder && <span className="placeholder-badge">inferred</span>}
-                </span>
-                <span className="function-location">{column.type}</span>
-                {column.package && table.type === 'file' && (
-                  <span className="function-package">{column.package}</span>
-                )}
-              </div>
+      {/* Mind map nodes only need header, regular nodes show full body */}
+      {isMindMap ? (
+        <div className="mindmap-node-body">
+          {/* Mind map nodes show minimal info */}
+          <div className="mindmap-info">
+            <span className="file-location">{table.filePath}:{table.line}</span>
+          </div>
+        </div>
+      ) : (
+        /* Regular node body */
+        <div className="code-node-body">
+          {visibleColumns.map((column, index) => (
+            <div key={column.id || column.name} className={`function-row ${column.isPlaceholder ? 'placeholder' : ''}`}>
+              <div className="function-info">
+                <span className="function-icon">{getFunctionIcon(column)}</span>
+                <div className="function-details">
+                  <span className="function-name">
+                    {column.name}
+                    {column.isPlaceholder && <span className="placeholder-badge">inferred</span>}
+                  </span>
+                  <span className="function-location">{column.type}</span>
+                  {column.package && table.type === 'file' && (
+                    <span className="function-package">{column.package}</span>
+                  )}
+                </div>
             </div>
             
             {/* Connection point for function calls out */}
@@ -199,6 +244,7 @@ const CodeNode = ({
           </div>
         )}
       </div>
+      )}
     </div>
   );
 };

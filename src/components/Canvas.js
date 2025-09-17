@@ -17,21 +17,67 @@ const Canvas = ({ schema, onSchemaUpdate }) => {
   // Update tables and relationships when schema changes
   useEffect(() => {
     if (schema?.tables) {
-      setTables(schema.tables);
+      // Initialize expansion state for mind map nodes
+      const tablesWithState = schema.tables.map(table => ({
+        ...table,
+        isExpanded: table.isRoot || false // Only root nodes start expanded
+      }));
+      setTables(tablesWithState);
       setRelationships(schema.relationships || []);
-      console.log('Canvas updated:', schema.tables?.length, 'nodes,', schema.relationships?.length, 'connections');
+      console.log('Mind map loaded:', tablesWithState?.length, 'nodes,', schema.relationships?.length, 'connections');
     }
   }, [schema]);
 
-  // Handle node dragging
-  const handleNodeDrag = useCallback((nodeId, newPosition) => {
-    setTables(prevTables => 
-      prevTables.map(table => 
+  // Handle node expand/collapse
+  const handleNodeToggle = useCallback((nodeId) => {
+    setTables(prevTables => {
+      const updatedTables = prevTables.map(table => 
         table.id === nodeId 
-          ? { ...table, position: newPosition }
+          ? { ...table, isExpanded: !table.isExpanded }
           : table
-      )
-    );
+      );
+      
+      // Recalculate positions of child nodes when toggling
+      const toggledNode = updatedTables.find(t => t.id === nodeId);
+      if (toggledNode) {
+        updateChildVisibility(updatedTables, toggledNode);
+      }
+      
+      return updatedTables;
+    });
+  }, []);
+
+  // Update child node visibility based on parent expansion state
+  const updateChildVisibility = (tablesList, parentNode) => {
+    if (!parentNode.children) return tablesList;
+    
+    const updateVisibility = (childIds, isVisible, level = parentNode.level + 1) => {
+      childIds.forEach(childId => {
+        const childIndex = tablesList.findIndex(t => t.id === childId);
+        if (childIndex !== -1) {
+          tablesList[childIndex] = {
+            ...tablesList[childIndex], 
+            isVisible: isVisible && parentNode.isExpanded,
+            level
+          };
+          
+          // Recursively update grandchildren
+          if (tablesList[childIndex].children && tablesList[childIndex].isExpanded) {
+            updateVisibility(tablesList[childIndex].children, isVisible && parentNode.isExpanded, level + 1);
+          }
+        }
+      });
+    };
+    
+    updateVisibility(parentNode.children, parentNode.isExpanded);
+    return tablesList;
+  };
+
+  // Handle node dragging (disabled for mind map - nodes have fixed positions)
+  const handleNodeDrag = useCallback((nodeId, newPosition) => {
+    // In mind map mode, nodes maintain their hierarchical positions
+    // Only allow slight adjustments for readability
+    return;
   }, []);
 
   const handleNodeDragEnd = useCallback((nodeId) => {
@@ -119,28 +165,21 @@ const Canvas = ({ schema, onSchemaUpdate }) => {
     });
   };
 
-  // Get connection point position for relationships
+  // Get connection point position for mind map relationships
   const getConnectionPoint = (tableId, columnName, side = 'right') => {
     const table = tables.find(t => t.id === tableId);
-    if (!table) {
-      console.log(`Table not found for ID: ${tableId}. Available tables:`, tables.map(t => ({ id: t.id, name: t.name })));
+    if (!table || (table.isVisible === false)) {
       return { x: 0, y: 0 };
     }
 
-    const columnIndex = table.columns.findIndex(col => col.name === columnName);
-    if (columnIndex === -1) {
-      console.log(`Column '${columnName}' not found in table '${table.name}'. Available columns:`, table.columns.map(c => c.name));
-      return { x: 0, y: 0 };
-    }
-
-    const headerHeight = table.type === 'package' || table.type === 'file' ? 50 : 40;
-    const columnHeight = table.type === 'package' || table.type === 'file' ? 32 : 30;
-    const nodeWidth = table.type === 'package' || table.type === 'file' ? 350 : 280;
+    const nodeWidth = 280;
+    const nodeHeight = 80;
     const nodeX = table.position.x;
     const nodeY = table.position.y;
     
+    // Mind map connections: right side for outgoing, left side for incoming
     const x = side === 'right' ? nodeX + nodeWidth : nodeX;
-    const y = nodeY + headerHeight + (columnIndex * columnHeight) + (columnHeight / 2);
+    const y = nodeY + (nodeHeight / 2); // Center vertically
 
     return { x, y };
   };
@@ -168,6 +207,32 @@ const Canvas = ({ schema, onSchemaUpdate }) => {
         </button>
         <button onClick={fitToView} className="control-button">
           📐 Fit to View
+        </button>
+        <button 
+          onClick={() => {
+            // Expand all nodes
+            setTables(prevTables => 
+              prevTables.map(table => ({ ...table, isExpanded: true, isVisible: true }))
+            );
+          }}
+          className="control-button"
+        >
+          📖 Expand All
+        </button>
+        <button 
+          onClick={() => {
+            // Collapse all except root
+            setTables(prevTables => 
+              prevTables.map(table => ({ 
+                ...table, 
+                isExpanded: table.isRoot,
+                isVisible: table.isRoot || table.level === 1
+              }))
+            );
+          }}
+          className="control-button"
+        >
+          📕 Collapse All
         </button>
         <div className="zoom-info">
           Zoom: {(zoom * 100).toFixed(0)}%
@@ -201,51 +266,62 @@ const Canvas = ({ schema, onSchemaUpdate }) => {
           >
 
             
-            {relationships.map(relationship => {
-              const fromPoint = getConnectionPoint(
-                relationship.fromTable, 
-                relationship.fromColumn, 
-                'right'
-              );
-              const toPoint = getConnectionPoint(
-                relationship.toTable, 
-                relationship.toColumn, 
-                'left'
-              );
+            {relationships
+              .filter(relationship => {
+                // Only show connections where both nodes are visible
+                const fromTable = tables.find(t => t.id === relationship.fromTable);
+                const toTable = tables.find(t => t.id === relationship.toTable);
+                return fromTable?.isVisible !== false && toTable?.isVisible !== false;
+              })
+              .map(relationship => {
+                const fromPoint = getConnectionPoint(
+                  relationship.fromTable, 
+                  relationship.fromColumn, 
+                  'right'
+                );
+                const toPoint = getConnectionPoint(
+                  relationship.toTable, 
+                  relationship.toColumn, 
+                  'left'
+                );
 
-              // Debug: only log if points are invalid
-              if ((fromPoint.x === 0 && fromPoint.y === 0) || (toPoint.x === 0 && toPoint.y === 0)) {
-                console.log('Invalid points for relationship:', relationship);
-                console.log('FromPoint:', fromPoint, 'ToPoint:', toPoint);
-              }
+                // Skip invalid connections
+                if ((fromPoint.x === 0 && fromPoint.y === 0) || (toPoint.x === 0 && toPoint.y === 0)) {
+                  return null;
+                }
 
-              return (
-                <ConnectionLine
-                  key={relationship.id}
-                  from={fromPoint}
-                  to={toPoint}
-                  relationship={relationship}
-                />
-              );
-            })}
+                return (
+                  <ConnectionLine
+                    key={relationship.id}
+                    from={fromPoint}
+                    to={toPoint}
+                    relationship={relationship}
+                    isMindMap={true}
+                  />
+                );
+              })}
           </svg>
 
-          {/* Render nodes */}
+          {/* Render visible mind map nodes */}
           <div className="nodes-layer">
-            {tables.map(table => {
-              const NodeComponent = table.type === 'package' || table.type === 'file' ? CodeNode : Node;
-              return (
-                <NodeComponent
-                  key={table.id}
-                  table={table}
-                  onDrag={handleNodeDrag}
-                  onDragEnd={handleNodeDragEnd}
-                  getConnectionPoint={getConnectionPoint}
-                  isSelected={selectedNode === table.id}
-                  onSelect={setSelectedNode}
-                />
-              );
-            })}
+            {tables
+              .filter(table => table.isVisible !== false) // Show nodes that are not explicitly hidden
+              .map(table => {
+                const NodeComponent = table.type === 'mindmap-node' ? CodeNode : Node;
+                return (
+                  <NodeComponent
+                    key={table.id}
+                    table={table}
+                    onDrag={handleNodeDrag}
+                    onDragEnd={handleNodeDragEnd}
+                    onToggle={handleNodeToggle}
+                    getConnectionPoint={getConnectionPoint}
+                    isSelected={selectedNode === table.id}
+                    onSelect={setSelectedNode}
+                    isMindMap={true}
+                  />
+                );
+              })}
           </div>
         </div>
       </div>
