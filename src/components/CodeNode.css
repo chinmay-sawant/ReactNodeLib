@@ -1,0 +1,267 @@
+.code-node {
+  background: #ffffff;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: move;
+  user-select: none;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.code-node:hover {
+  border-color: #4A90E2;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.2);
+}
+
+.code-node.selected {
+  border-color: #4A90E2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.3);
+}
+
+.code-node.dragging {
+  transform: rotate(1deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.code-node-header {
+  color: white;
+  padding: 12px 16px;
+  border-radius: 6px 6px 0 0;
+  background: #34495e;
+}
+
+.main-badge {
+  font-size: 10px;
+  background: #e74c3c;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: 8px;
+  font-weight: bold;
+}
+
+.node-header-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.node-icon {
+  font-size: 18px;
+}
+
+.node-title-section {
+  flex: 1;
+}
+
+.node-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.node-full-path {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 2px;
+  font-family: 'Courier New', monospace;
+}
+
+.expand-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.2s ease;
+}
+
+.expand-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.function-count {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.code-node-body {
+  position: relative;
+}
+
+.function-row {
+  padding: 8px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  transition: background-color 0.2s ease;
+}
+
+.function-row:last-child {
+  border-bottom: none;
+}
+
+.function-row:hover {
+  background-color: #f8f9fa;
+}
+
+.function-row.placeholder {
+  background-color: rgba(243, 156, 18, 0.1);
+  border-left: 3px solid #f39c12;
+}
+
+.placeholder-badge {
+  font-size: 9px;
+  background: #f39c12;
+  color: white;
+  padding: 1px 4px;
+  border-radius: 8px;
+  margin-left: 6px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.function-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.function-icon {
+  font-size: 14px;
+  width: 18px;
+  text-align: center;
+}
+
+.function-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.function-name {
+  font-weight: 500;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+.function-location {
+  color: #7f8c8d;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+}
+
+.function-package {
+  color: #8e44ad;
+  font-size: 10px;
+  font-family: 'Courier New', monospace;
+}
+
+.call-sites-indicator {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #3498db;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: bold;
+  min-width: 16px;
+  text-align: center;
+}
+
+.hidden-functions-indicator {
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #7f8c8d;
+  font-style: italic;
+  text-align: center;
+  background-color: #f8f9fa;
+  border-top: 1px solid #ecf0f1;
+}
+
+/* Package-specific colors */
+.code-node.package .code-node-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.code-node.file .code-node-header {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* Connection points */
+.connection-point {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #4A90E2;
+  background: #ffffff;
+  cursor: crosshair;
+  position: absolute;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.connection-point:hover {
+  background: #4A90E2;
+  transform: scale(1.2);
+  box-shadow: 0 2px 6px rgba(74, 144, 226, 0.4);
+}
+
+.connection-point.left {
+  border-color: #e74c3c;
+}
+
+.connection-point.left:hover {
+  background: #e74c3c;
+}
+
+.connection-point.right {
+  border-color: #27ae60;
+}
+
+.connection-point.right:hover {
+  background: #27ae60;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .code-node {
+    width: 280px;
+  }
+  
+  .function-location,
+  .function-package {
+    font-size: 10px;
+  }
+  
+  .function-name {
+    font-size: 13px;
+  }
+}
+
+/* Hover effects for better UX */
+.code-node .function-row {
+  cursor: pointer;
+}
+
+.code-node .function-row:hover .function-name {
+  color: #3498db;
+}
+
+/* Animation for expand/collapse */
+.code-node-body {
+  overflow: hidden;
+  transition: height 0.3s ease;
+}

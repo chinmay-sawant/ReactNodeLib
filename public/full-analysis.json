@@ -1,0 +1,1467 @@
+[
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/api/handlers/cron.NewCronJobHandler",
+      "name": "NewCronJobHandler",
+      "package": "go-fhir-demo/internal/api/handlers/cron",
+      "filePath": "internal/api/handlers/cron/cronjob_handler.go",
+      "line": 31
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 276,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/api/routes.SetupRoutes",
+      "name": "SetupRoutes",
+      "package": "go-fhir-demo/internal/api/routes",
+      "filePath": "internal/api/routes/routes.go",
+      "line": 25
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 282,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/middleware.RequestTracker",
+      "name": "RequestTracker",
+      "package": "go-fhir-demo/internal/middleware",
+      "filePath": "internal/middleware/middleware.go",
+      "line": 15
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/routes/routes.go",
+        "line": 43,
+        "callerId": "go-fhir-demo/internal/api/routes.*RouteSetup.SetupRoutes"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/service.NewPatientService",
+      "name": "NewPatientService",
+      "package": "go-fhir-demo/internal/service",
+      "filePath": "internal/service/patient_service.go",
+      "line": 33
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 134,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.GenderPtr",
+      "name": "GenderPtr",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/utils.go",
+      "line": 21
+    },
+    "callSites": [
+      {
+        "filePath": "internal/service/patient_service.go",
+        "line": 228,
+        "callerId": "go-fhir-demo/internal/service.*patientService.applyUpdatesToFHIR"
+      },
+      {
+        "filePath": "main.go",
+        "line": 167,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 195,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 223,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/api/routes.NewRouteSetup",
+      "name": "NewRouteSetup",
+      "package": "go-fhir-demo/internal/api/routes",
+      "filePath": "internal/api/routes/routes.go",
+      "line": 20
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/routes/routes.go",
+        "line": 26,
+        "callerId": "go-fhir-demo/internal/api/routes.SetupRoutes"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.Debugf",
+      "name": "Debugf",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 113
+    },
+    "callSites": [
+      {
+        "filePath": "internal/middleware/middleware.go",
+        "line": 66,
+        "callerId": "go-fhir-demo/internal/middleware.RequestTimer"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo.getLocalIP",
+      "name": "getLocalIP",
+      "package": "go-fhir-demo",
+      "filePath": "main.go",
+      "line": 48
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 313,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/database.GetDB",
+      "name": "GetDB",
+      "package": "go-fhir-demo/pkg/database",
+      "filePath": "pkg/database/database.go",
+      "line": 51
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 124,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.Errorf",
+      "name": "Errorf",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 93
+    },
+    "callSites": [
+      {
+        "filePath": "internal/middleware/middleware.go",
+        "line": 100,
+        "callerId": "go-fhir-demo/internal/middleware.ErrorHandler"
+      },
+      {
+        "filePath": "main.go",
+        "line": 103,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 110,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 118,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 126,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 327,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 344,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.Warn",
+      "name": "Warn",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 98
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 150,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.ConvertJsonToFHIRPatient",
+      "name": "ConvertJsonToFHIRPatient",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/utils.go",
+      "line": 72
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 221,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.CreateExternalPatient"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/api/handlers.NewExternalPatientHandler",
+      "name": "NewExternalPatientHandler",
+      "package": "go-fhir-demo/internal/api/handlers",
+      "filePath": "internal/api/handlers/external_patient_handler.go",
+      "line": 32
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 275,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/service.NewExternalPatientService",
+      "name": "NewExternalPatientService",
+      "package": "go-fhir-demo/internal/service",
+      "filePath": "internal/service/external_patient_service.go",
+      "line": 29
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 154,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.Infof",
+      "name": "Infof",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 83
+    },
+    "callSites": [
+      {
+        "filePath": "internal/consumer/async_consumer.go",
+        "line": 36,
+        "callerId": "go-fhir-demo/internal/consumer.StartAsyncConsumer"
+      },
+      {
+        "filePath": "main.go",
+        "line": 114,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 148,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 266,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 320,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 325,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 337,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 348,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.GetGormLogger",
+      "name": "GetGormLogger",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 144
+    },
+    "callSites": [
+      {
+        "filePath": "pkg/database/database.go",
+        "line": 21,
+        "callerId": "go-fhir-demo/pkg/database.Initialize"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.RedactJSONField",
+      "name": "RedactJSONField",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/logger.go",
+      "line": 15
+    },
+    "callSites": [
+      {
+        "filePath": "pkg/utils/logger.go",
+        "line": 8,
+        "callerId": "go-fhir-demo/pkg/utils.RedactPIIFromSQL"
+      },
+      {
+        "filePath": "pkg/utils/logger.go",
+        "line": 10,
+        "callerId": "go-fhir-demo/pkg/utils.RedactPIIFromSQL"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils/tracer.InitJaeger",
+      "name": "InitJaeger",
+      "package": "go-fhir-demo/pkg/utils/tracer",
+      "filePath": "pkg/utils/tracer/tracer.go",
+      "line": 32
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 96,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.Info",
+      "name": "Info",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 78
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 93,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "pkg/database/database.go",
+        "line": 46,
+        "callerId": "go-fhir-demo/pkg/database.Initialize"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/database.Initialize",
+      "name": "Initialize",
+      "package": "go-fhir-demo/pkg/database",
+      "filePath": "pkg/database/database.go",
+      "line": 17
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 117,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/repository.NewPatientRepository",
+      "name": "NewPatientRepository",
+      "package": "go-fhir-demo/internal/repository",
+      "filePath": "internal/repository/patient_repository.go",
+      "line": 27
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 131,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils/tracer.GetTracer",
+      "name": "GetTracer",
+      "package": "go-fhir-demo/pkg/utils/tracer",
+      "filePath": "pkg/utils/tracer/tracer.go",
+      "line": 90
+    },
+    "callSites": [
+      {
+        "filePath": "pkg/utils/tracer/tracer.go",
+        "line": 96,
+        "callerId": "go-fhir-demo/pkg/utils/tracer.StartSpan"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/api/handlers.NewPatientHandler",
+      "name": "NewPatientHandler",
+      "package": "go-fhir-demo/internal/api/handlers",
+      "filePath": "internal/api/handlers/patient_handler.go",
+      "line": 31
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 274,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.SystemPtr",
+      "name": "SystemPtr",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/utils.go",
+      "line": 31
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 171,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 199,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 227,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.GetVaultKV",
+      "name": "GetVaultKV",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/vault.go",
+      "line": 19
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/handlers/vault_handler.go",
+        "line": 34,
+        "callerId": "go-fhir-demo/internal/api/handlers.*VaultHandler.GetVaultSecret"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/middleware.CORS",
+      "name": "CORS",
+      "package": "go-fhir-demo/internal/middleware",
+      "filePath": "internal/middleware/middleware.go",
+      "line": 75
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/routes/routes.go",
+        "line": 45,
+        "callerId": "go-fhir-demo/internal/api/routes.*RouteSetup.SetupRoutes"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils/tracer.StartSpan",
+      "name": "StartSpan",
+      "package": "go-fhir-demo/pkg/utils/tracer",
+      "filePath": "pkg/utils/tracer/tracer.go",
+      "line": 95
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/handlers/consul_handler.go",
+        "line": 37,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ConsulHandler.GetConsulSecret"
+      },
+      {
+        "filePath": "internal/api/handlers/cron/cronjob_handler.go",
+        "line": 46,
+        "callerId": "go-fhir-demo/internal/api/handlers/cron.*CronJobHandler.TriggerCleanupJob"
+      },
+      {
+        "filePath": "internal/api/handlers/cron/cronjob_handler.go",
+        "line": 74,
+        "callerId": "go-fhir-demo/internal/api/handlers/cron.*CronJobHandler.TriggerDataSyncJob"
+      },
+      {
+        "filePath": "internal/api/handlers/cron/cronjob_handler.go",
+        "line": 100,
+        "callerId": "go-fhir-demo/internal/api/handlers/cron.*CronJobHandler.runCronJob"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 50,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByID"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 82,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByIDCached"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 123,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByIDDelayed"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 177,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.SearchExternalPatients"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 210,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.CreateExternalPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 49,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.CreatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 101,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.GetPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 158,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.GetPatients"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 219,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.UpdatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 292,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.PatchPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 349,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.DeletePatient"
+      },
+      {
+        "filePath": "internal/middleware/middleware.go",
+        "line": 18,
+        "callerId": "go-fhir-demo/internal/middleware.RequestTracker"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 35,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.Create"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/api/handlers.NewVaultHandler",
+      "name": "NewVaultHandler",
+      "package": "go-fhir-demo/internal/api/handlers",
+      "filePath": "internal/api/handlers/vault_handler.go",
+      "line": 21
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 278,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.formatRows",
+      "name": "formatRows",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 260
+    },
+    "callSites": [
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 227,
+        "callerId": "go-fhir-demo/pkg/logger.*GormLogger.Trace"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 234,
+        "callerId": "go-fhir-demo/pkg/logger.*GormLogger.Trace"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 241,
+        "callerId": "go-fhir-demo/pkg/logger.*GormLogger.Trace"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/config.Load",
+      "name": "Load",
+      "package": "go-fhir-demo/config",
+      "filePath": "config/config.go",
+      "line": 98
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 68,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/consumer.StartAsyncConsumer",
+      "name": "StartAsyncConsumer",
+      "package": "go-fhir-demo/internal/consumer",
+      "filePath": "internal/consumer/async_consumer.go",
+      "line": 14
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 81,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.UsePtr",
+      "name": "UsePtr",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/utils.go",
+      "line": 42
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 173,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 201,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 229,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/database.Close",
+      "name": "Close",
+      "package": "go-fhir-demo/pkg/database",
+      "filePath": "pkg/database/database.go",
+      "line": 56
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 121,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils/consul.RegisterWithConsul",
+      "name": "RegisterWithConsul",
+      "package": "go-fhir-demo/pkg/utils/consul",
+      "filePath": "pkg/utils/consul/register.go",
+      "line": 12
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 317,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.CreateBoolPtr",
+      "name": "CreateBoolPtr",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/utils.go",
+      "line": 16
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 159,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 187,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 215,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/middleware.ErrorHandler",
+      "name": "ErrorHandler",
+      "package": "go-fhir-demo/internal/middleware",
+      "filePath": "internal/middleware/middleware.go",
+      "line": 93
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/routes/routes.go",
+        "line": 46,
+        "callerId": "go-fhir-demo/internal/api/routes.*RouteSetup.SetupRoutes"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/middleware.RequestTimer",
+      "name": "RequestTimer",
+      "package": "go-fhir-demo/internal/middleware",
+      "filePath": "internal/middleware/middleware.go",
+      "line": 49
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/routes/routes.go",
+        "line": 44,
+        "callerId": "go-fhir-demo/internal/api/routes.*RouteSetup.SetupRoutes"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/fhirclient.NewClient",
+      "name": "NewClient",
+      "package": "go-fhir-demo/pkg/fhirclient",
+      "filePath": "pkg/fhirclient/client.go",
+      "line": 30
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 137,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.Error",
+      "name": "Error",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 88
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/handlers/async_handler.go",
+        "line": 60,
+        "callerId": "go-fhir-demo/internal/api/handlers.*AsyncHandler.PublishAsync"
+      },
+      {
+        "filePath": "internal/consumer/async_consumer.go",
+        "line": 33,
+        "callerId": "go-fhir-demo/internal/consumer.StartAsyncConsumer"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.WithContext",
+      "name": "WithContext",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 118
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/handlers/consul_handler.go",
+        "line": 40,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ConsulHandler.GetConsulSecret"
+      },
+      {
+        "filePath": "internal/api/handlers/cron/cronjob_handler.go",
+        "line": 48,
+        "callerId": "go-fhir-demo/internal/api/handlers/cron.*CronJobHandler.TriggerCleanupJob"
+      },
+      {
+        "filePath": "internal/api/handlers/cron/cronjob_handler.go",
+        "line": 59,
+        "callerId": "go-fhir-demo/internal/api/handlers/cron.*CronJobHandler.TriggerCleanupJob"
+      },
+      {
+        "filePath": "internal/api/handlers/cron/cronjob_handler.go",
+        "line": 76,
+        "callerId": "go-fhir-demo/internal/api/handlers/cron.*CronJobHandler.TriggerDataSyncJob"
+      },
+      {
+        "filePath": "internal/api/handlers/cron/cronjob_handler.go",
+        "line": 83,
+        "callerId": "go-fhir-demo/internal/api/handlers/cron.*CronJobHandler.TriggerDataSyncJob"
+      },
+      {
+        "filePath": "internal/api/handlers/cron/cronjob_handler.go",
+        "line": 109,
+        "callerId": "go-fhir-demo/internal/api/handlers/cron.*CronJobHandler.runCronJob"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 52,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByID"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 62,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByID"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 86,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByIDCached"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 94,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByIDCached"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 98,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByIDCached"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 127,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByIDDelayed"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 143,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByIDDelayed"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 148,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByIDDelayed"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 155,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.GetExternalPatientByIDDelayed"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 181,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.SearchExternalPatients"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 190,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.SearchExternalPatients"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 219,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.CreateExternalPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/external_patient_handler.go",
+        "line": 229,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ExternalPatientHandler.CreateExternalPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 55,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.CreatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 67,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.CreatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 78,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.CreatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 123,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.GetPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 126,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.GetPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 136,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.GetPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 174,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.GetPatients"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 178,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.GetPatients"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 191,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.GetPatients"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 241,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.UpdatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 245,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.UpdatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 253,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.UpdatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 257,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.UpdatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 267,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.UpdatePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 307,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.PatchPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 317,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.PatchPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 327,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.PatchPatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 361,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.DeletePatient"
+      },
+      {
+        "filePath": "internal/api/handlers/patient_handler.go",
+        "line": 365,
+        "callerId": "go-fhir-demo/internal/api/handlers.*PatientHandler.DeletePatient"
+      },
+      {
+        "filePath": "internal/middleware/middleware.go",
+        "line": 37,
+        "callerId": "go-fhir-demo/internal/middleware.RequestTracker"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 38,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.Create"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 41,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.Create"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 50,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.GetByID"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 53,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.GetByID"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 65,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.GetAll"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 69,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.GetAll"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 76,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.Update"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 79,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.Update"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 86,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.Delete"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 89,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.Delete"
+      },
+      {
+        "filePath": "internal/repository/patient_repository.go",
+        "line": 97,
+        "callerId": "go-fhir-demo/internal/repository.*patientRepository.Count"
+      },
+      {
+        "filePath": "internal/service/external_patient_service.go",
+        "line": 57,
+        "callerId": "go-fhir-demo/internal/service.*externalPatientService.GetExternalPatientByIDCached"
+      },
+      {
+        "filePath": "internal/service/external_patient_service.go",
+        "line": 59,
+        "callerId": "go-fhir-demo/internal/service.*externalPatientService.GetExternalPatientByIDCached"
+      },
+      {
+        "filePath": "internal/service/external_patient_service.go",
+        "line": 65,
+        "callerId": "go-fhir-demo/internal/service.*externalPatientService.GetExternalPatientByIDCached"
+      },
+      {
+        "filePath": "internal/service/external_patient_service.go",
+        "line": 74,
+        "callerId": "go-fhir-demo/internal/service.*externalPatientService.GetExternalPatientByIDCached"
+      },
+      {
+        "filePath": "internal/service/external_patient_service.go",
+        "line": 76,
+        "callerId": "go-fhir-demo/internal/service.*externalPatientService.GetExternalPatientByIDCached"
+      },
+      {
+        "filePath": "internal/service/external_patient_service.go",
+        "line": 108,
+        "callerId": "go-fhir-demo/internal/service.*externalPatientService.GetExternalPatientByIDDelayed"
+      },
+      {
+        "filePath": "internal/service/external_patient_service.go",
+        "line": 111,
+        "callerId": "go-fhir-demo/internal/service.*externalPatientService.GetExternalPatientByIDDelayed"
+      },
+      {
+        "filePath": "internal/service/external_patient_service.go",
+        "line": 114,
+        "callerId": "go-fhir-demo/internal/service.*externalPatientService.GetExternalPatientByIDDelayed"
+      },
+      {
+        "filePath": "internal/service/patient_service.go",
+        "line": 43,
+        "callerId": "go-fhir-demo/internal/service.*patientService.CreatePatient"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.GetLogger",
+      "name": "GetLogger",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 70
+    },
+    "callSites": [
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 79,
+        "callerId": "go-fhir-demo/pkg/logger.Info"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 84,
+        "callerId": "go-fhir-demo/pkg/logger.Infof"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 89,
+        "callerId": "go-fhir-demo/pkg/logger.Error"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 94,
+        "callerId": "go-fhir-demo/pkg/logger.Errorf"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 99,
+        "callerId": "go-fhir-demo/pkg/logger.Warn"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 104,
+        "callerId": "go-fhir-demo/pkg/logger.Warnf"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 109,
+        "callerId": "go-fhir-demo/pkg/logger.Debug"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 114,
+        "callerId": "go-fhir-demo/pkg/logger.Debugf"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 132,
+        "callerId": "go-fhir-demo/pkg/logger.WithContext"
+      },
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 146,
+        "callerId": "go-fhir-demo/pkg/logger.GetGormLogger"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.Initialize",
+      "name": "Initialize",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 22
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 91,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/api/handlers.NewAsyncHandler",
+      "name": "NewAsyncHandler",
+      "package": "go-fhir-demo/internal/api/handlers",
+      "filePath": "internal/api/handlers/async_handler.go",
+      "line": 23
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 87,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.NameUseOfficialPtr",
+      "name": "NameUseOfficialPtr",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/utils.go",
+      "line": 57
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 162,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 190,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 218,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.RedactPIIFromSQL",
+      "name": "RedactPIIFromSQL",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/logger.go",
+      "line": 6
+    },
+    "callSites": [
+      {
+        "filePath": "pkg/logger/logger.go",
+        "line": 194,
+        "callerId": "go-fhir-demo/pkg/logger.*GormLogger.Trace"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/cache.NewRedisCache",
+      "name": "NewRedisCache",
+      "package": "go-fhir-demo/pkg/cache",
+      "filePath": "pkg/cache/redis.go",
+      "line": 35
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 142,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.CreateStringPtr",
+      "name": "CreateStringPtr",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/utils.go",
+      "line": 52
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 163,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 168,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 172,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 179,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 180,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 181,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 182,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 191,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 196,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 200,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 207,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 208,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 209,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 210,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 219,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 224,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 228,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 235,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 236,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 237,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 238,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/logger.Warnf",
+      "name": "Warnf",
+      "package": "go-fhir-demo/pkg/logger",
+      "filePath": "pkg/logger/logger.go",
+      "line": 103
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 264,
+        "callerId": "go-fhir-demo.main"
+      },
+      {
+        "filePath": "main.go",
+        "line": 318,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/internal/api/handlers.NewConsulHandler",
+      "name": "NewConsulHandler",
+      "package": "go-fhir-demo/internal/api/handlers",
+      "filePath": "internal/api/handlers/consul_handler.go",
+      "line": 23
+    },
+    "callSites": [
+      {
+        "filePath": "main.go",
+        "line": 277,
+        "callerId": "go-fhir-demo.main"
+      }
+    ]
+  },
+  {
+    "definition": {
+      "id": "go-fhir-demo/pkg/utils.GetConsulKV",
+      "name": "GetConsulKV",
+      "package": "go-fhir-demo/pkg/utils",
+      "filePath": "pkg/utils/consul.go",
+      "line": 12
+    },
+    "callSites": [
+      {
+        "filePath": "internal/api/handlers/consul_handler.go",
+        "line": 41,
+        "callerId": "go-fhir-demo/internal/api/handlers.*ConsulHandler.GetConsulSecret"
+      }
+    ]
+  }
+]

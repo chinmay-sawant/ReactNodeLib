@@ -1,0 +1,145 @@
+.node {
+  background: #ffffff;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: move;
+  user-select: none;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.node:hover {
+  border-color: #4A90E2;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.2);
+}
+
+.node.selected {
+  border-color: #4A90E2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.3);
+}
+
+.node.dragging {
+  transform: rotate(2deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.node-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.table-icon {
+  font-size: 16px;
+}
+
+.table-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.node-body {
+  position: relative;
+}
+
+.column-row {
+  padding: 8px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+.column-row:last-child {
+  border-bottom: none;
+}
+
+.column-row:hover {
+  background-color: #f8f9fa;
+}
+
+.column-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.column-icon {
+  font-size: 12px;
+  width: 16px;
+  text-align: center;
+}
+
+.column-name {
+  font-weight: 500;
+  color: #333;
+  min-width: 80px;
+}
+
+.column-name.primary-key {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.column-type {
+  color: #666;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  margin-left: auto;
+}
+
+.connection-point {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #4A90E2;
+  background: #ffffff;
+  cursor: crosshair;
+  position: absolute;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.connection-point:hover {
+  background: #4A90E2;
+  transform: scale(1.2);
+  box-shadow: 0 2px 6px rgba(74, 144, 226, 0.4);
+}
+
+.connection-point.left {
+  border-color: #e74c3c;
+}
+
+.connection-point.left:hover {
+  background: #e74c3c;
+}
+
+.connection-point.right {
+  border-color: #27ae60;
+}
+
+.connection-point.right:hover {
+  background: #27ae60;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .node {
+    width: 240px;
+  }
+  
+  .column-type {
+    font-size: 10px;
+  }
+}
